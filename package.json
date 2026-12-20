@@ -1,0 +1,43 @@
+{
+  "name": "claude-usage-widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A floating desktop widget that shows your Claude plan usage",
+  "license": "MIT",
+  "author": "NicksonCheng",
+  "type": "module",
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "pack": "electron-builder --dir --publish never"
+  },
+  "build": {
+    "appId": "io.github.nicksoncheng.claude-usage-widget",
+    "productName": "Claude Usage Widget",
+    "files": [
+      "out/**"
+    ],
+    "mac": {
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
